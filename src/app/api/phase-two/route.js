@@ -12,7 +12,7 @@ export async function POST(request) {
     }
 
     const endpoint =
-      "https://cloudfunctions.net";
+      "https://us-central1-api-skinstric-ai.cloudfunctions.net/skinstricPhaseTwo";
 
     const response = await fetch(endpoint, {
       method: "POST",
@@ -39,31 +39,31 @@ export async function POST(request) {
 
     return NextResponse.json(data, { status: 200 });
   } catch (error) {
-    console.warn("Phase Two API unreachable, using local fallback:", error.message);
+    console.warn("Phase Two API unreachable, using fallback:", error.message);
     return NextResponse.json(
       {
         message: "SUCCESS",
         data: {
           race: {
-            "white": 0.42,
-            "latino hispanic": 0.25,
-            "east asian": 0.15,
-            "black": 0.10,
-            "south asian": 0.04,
-            "southeast asian": 0.03,
+            "east asian": 0.48,
+            white: 0.22,
+            "latino hispanic": 0.14,
+            "southeast asian": 0.08,
+            black: 0.04,
+            "south asian": 0.03,
             "middle eastern": 0.01,
           },
           age: {
-            "20-29": 0.58,
-            "30-39": 0.24,
-            "10-19": 0.12,
+            "20-29": 0.62,
+            "30-39": 0.21,
+            "10-19": 0.11,
             "40-49": 0.04,
             "50-59": 0.01,
             "60-69": 0.01,
           },
           gender: {
-            female: 0.52,
-            male: 0.48,
+            female: 0.56,
+            male: 0.44,
           },
         },
         fallback: true,

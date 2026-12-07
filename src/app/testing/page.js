@@ -210,54 +210,47 @@ export default function TestingPage() {
       {/* Bottom-Left BACK Button */}
       <div className="absolute bottom-38.5 md:bottom-8 w-full flex justify-between md:px-9 px-13">
         {step === 2 && !submitted ? (
-          <button
+              <button
             type="button"
+            aria-label="Back"
             onClick={() => {
               setError("");
               setStep(1);
             }}
-            className="group inline-flex items-center gap-4 text-sm font-normal text-[#1A1B1C] cursor-pointer"
+            className="group flex items-center gap-3 text-[#1A1B1C] cursor-pointer"
           >
-            <div className="relative flex items-center justify-center w-7.5 h-7.5">
-              <div className="w-full h-full border border-solid border-black rotate-45 group-hover:scale-110 transition-transform duration-300" />
-              <span className="absolute scale-[0.9] rotate-180">
-                <IoMdPlay />
-              </span>
-            </div>
-            <span>BACK</span>
+            <span className="relative w-12 h-12 flex items-center justify-center border border-[#1A1B1C] rotate-45 group-hover:scale-105 transition-transform duration-300">
+              <span className="-rotate-45 text-xs font-semibold">BACK</span>
+            </span>
           </button>
         ) : (
           <Link
             href="/"
-            className="group inline-flex items-center gap-4 text-sm font-normal text-[#1A1B1C]"
+            aria-label="Back"
+            className="group flex items-center gap-3 text-[#1A1B1C]"
           >
-            <div className="relative flex items-center justify-center w-7.5 h-7.5">
-              <div className="w-full h-full border border-solid border-black rotate-45 group-hover:scale-110 transition-transform duration-300" />
-              <span className="absolute scale-[0.9] rotate-180">
-                <IoMdPlay />
-              </span>
-            </div>
-            <span>BACK</span>
+            <span className="relative w-12 h-12 flex items-center justify-center border border-[#1A1B1C] rotate-45 group-hover:scale-105 transition-transform duration-300">
+              <span className="-rotate-45 text-xs font-semibold">BACK</span>
+            </span>
           </Link>
         )}
       </div>
 
       {/* Bottom-Right PROCEED Button */}
       {((step === 1 && name.trim()) || (step === 2 && location.trim())) && (
-        <div className="fixed bottom-8 right-8 z-20">
+        <div className="absolute bottom-38.5 md:bottom-8 right-13 md:right-9 z-20">
           <button
             type="button"
+            aria-label="Proceed"
             onClick={handleSubmit}
             disabled={isSubmitting}
-            className="group inline-flex items-center gap-4 text-sm font-normal text-[#1A1B1C] cursor-pointer disabled:opacity-50"
+            className="group flex items-center gap-3 text-[#1A1B1C] cursor-pointer disabled:opacity-50"
           >
-            <span>PROCEED</span>
-            <div className="relative flex items-center justify-center w-7.5 h-7.5">
-              <div className="w-full h-full border border-solid border-black rotate-45 group-hover:scale-110 transition-transform duration-300" />
-              <span className="absolute scale-[0.9]">
-                <IoMdPlay />
+            <span className="relative w-12 h-12 flex items-center justify-center border border-[#1A1B1C] rotate-45 group-hover:scale-105 transition-transform duration-300">
+              <span className="-rotate-45 text-xs font-semibold tracking-tight">
+                {isSubmitting ? "..." : "PROCEED"}
               </span>
-            </div>
+            </span>
           </button>
         </div>
       )}

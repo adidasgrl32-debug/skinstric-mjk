@@ -7,7 +7,7 @@ export async function POST(request) {
     body = await request.json();
 
     const response = await fetch(
-      "https://cloudfunctions.net",
+      "https://us-central1-api-skinstric-ai.cloudfunctions.net/skinstricPhaseOne",
       {
         method: "POST",
         headers: {

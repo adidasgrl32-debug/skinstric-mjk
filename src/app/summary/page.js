@@ -3,30 +3,6 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
-const FALLBACK_DATA = {
-  race: {
-    "east asian": 0.48,
-    white: 0.22,
-    "latino hispanic": 0.14,
-    "southeast asian": 0.08,
-    black: 0.04,
-    "south asian": 0.03,
-    "middle eastern": 0.01,
-  },
-  age: {
-    "20-29": 0.62,
-    "30-39": 0.21,
-    "10-19": 0.11,
-    "40-49": 0.04,
-    "50-59": 0.01,
-    "60-69": 0.01,
-  },
-  gender: {
-    female: 0.56,
-    male: 0.44,
-  },
-};
-
 function sortCategoryEntries(categoryObj = {}) {
   return Object.entries(categoryObj)
     .map(([label, score]) => ({
@@ -39,7 +15,7 @@ function sortCategoryEntries(categoryObj = {}) {
 export default function SummaryPage() {
   const router = useRouter();
   const [demographics, setDemographics] = useState(null);
-  const [activeCategory, setActiveCategory] = useState("race"); 
+  const [activeCategory, setActiveCategory] = useState("race");
   const [selectedValues, setSelectedValues] = useState({
     race: "",
     age: "",
@@ -48,17 +24,28 @@ export default function SummaryPage() {
   const [savedBanner, setSavedBanner] = useState(false);
 
   useEffect(() => {
-    let parsedData = FALLBACK_DATA;
+    let parsedData = null;
 
     try {
+      const isSelfie = localStorage.getItem("skinstricIsSelfie") === "true";
       const stored = localStorage.getItem("skinstricPhaseTwoResult");
-      if (stored) {
-        const json = JSON.parse(stored);
-        if (json?.data?.race && json?.data?.age && json?.data?.gender) {
-          parsedData = json.data;
-        }
-      }
-    } catch {
+
+    if (isSelfie && stored) {
+      const json = JSON.parse(stored);
+      const candidate = json?.data || json;
+
+    if (candidate?.race && candidate?.age && candidate?.gender) {
+      parsedData = candidate;
+    }
+    }
+    } catch (err) {
+      console.error("Failed to parse summary data:", err);
+      parsedData = null;
+    }
+
+    if (!parsedData) {
+      setDemographics(null);
+      return;
     }
 
     const formatted = {
@@ -75,7 +62,25 @@ export default function SummaryPage() {
     });
   }, []);
 
-  if (!demographics) return null;
+  if (!demographics) {
+    return (
+      <div className="pt-16 min-h-screen flex flex-col items-center justify-center bg-white text-[#1A1B1C] px-6 text-center">
+        <p className="text-xs md:text-sm font-semibold tracking-wider uppercase mb-2">
+          SELFIE REQUIRED
+        </p>
+        <p className="text-sm text-gray-600 mb-6">
+          Take a selfie on the analysis page to unlock your demographic summary.
+        </p>
+        <button
+          type="button"
+          onClick={() => router.push("/result")}
+          className="border border-[#1A1B1C] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-[#1A1B1C] hover:text-white transition cursor-pointer"
+        >
+          GO TO CAMERA
+        </button>
+      </div>
+    );
+  }
 
   const activeList = demographics[activeCategory] || [];
   const currentSelectedLabel = selectedValues[activeCategory];
