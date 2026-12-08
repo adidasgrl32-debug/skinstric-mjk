@@ -268,7 +268,7 @@ export default function SummaryPage() {
         </div>
       </div>
 
-      {/* Bottom Controls: BACK, Helper Note, RESET & CONFIRM */}
+      {/* Bottom Controls: BACK, Helper Note, RESET & CONFIRM / HOME */}
       <div className="pb-8 px-6 md:px-9 bg-white">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           {/* Left: BACK Button */}
@@ -283,24 +283,41 @@ export default function SummaryPage() {
           </a>
 
           <p className="text-xs text-gray-500 tracking-wider text-center">
-            If A.I. estimate is wrong, select the correct one.
+            {savedBanner
+              ? "Your selection has been saved."
+              : "If A.I. estimate is wrong, select the correct one."}
           </p>
 
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={handleReset}
-              className="px-4 py-2 text-xs font-semibold uppercase tracking-wider border border-[#1A1B1C] hover:bg-gray-100 transition-colors"
-            >
-              Reset
-            </button>
-            <button
-              type="button"
-              onClick={handleConfirm}
-              className="px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-[#1A1B1C] text-white hover:bg-black transition-colors"
-            >
-              Confirm
-            </button>
+           {savedBanner ? (
+              <button
+                type="button"
+                onClick={() => router.push("/")}
+                aria-label="Home"
+                className="flex items-center gap-3 cursor-pointer group"
+              >
+                <span className="relative w-12 h-12 flex items-center justify-center border border-[#1A1B1C] rotate-45 group-hover:bg-[#1A1B1C] group-hover:text-white transition-colors">
+                  <span className="-rotate-45 text-xs font-semibold">HOME</span>
+                </span>
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="px-4 py-2 text-xs font-semibold uppercase tracking-wider border border-[#1A1B1C] hover:bg-gray-100 transition-colors cursor-pointer"
+                >
+                  Reset
+                </button>
+                <button
+                  type="button"
+                  onClick={handleConfirm}
+                  className="px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-[#1A1B1C] text-white hover:bg-black transition-colors cursor-pointer"
+                >
+                  Confirm
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>

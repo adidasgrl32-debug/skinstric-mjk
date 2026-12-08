@@ -15,6 +15,7 @@ export default function ResultPage() {
   const [isSelfie, setIsSelfie] = useState(false);
   const [hoveredSide, setHoveredSide] = useState(null);
   const [isCameraOpen, setIsCameraOpen] = useState(false);
+  const [showCameraPrompt, setShowCameraPrompt] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -98,7 +99,9 @@ const handleSelfieCapture = (capturedDataUrl) => {
             <div
               onMouseEnter={() => setHoveredSide("camera")}
               onMouseLeave={() => setHoveredSide(null)}
-              className="relative md:absolute md:left-[55%] lg:left-[50%] xl:left-[40%] translate-y-[-1%] md:translate-y-0 md:-translate-x-full flex flex-col items-center justify-center"
+               className={`relative md:absolute md:left-[55%] lg:left-[50%] xl:left-[40%] translate-y-[-1%] md:translate-y-0 md:-translate-x-full flex flex-col items-center justify-center ${
+                showCameraPrompt ? "z-30" : "z-10"
+              }`}
             >
               <div className="w-67.5 h-67.5 md:w-120.5 md:h-120.5" />
 
@@ -109,8 +112,8 @@ const handleSelfieCapture = (capturedDataUrl) => {
                   type="button"
                   aria-label="Camera Icon"
                   disabled={isSubmitting}
-                  onClick={() => setIsCameraOpen(true)}
-                  className="relative z-10 w-24 h-24 md:w-32 md:h-32 rounded-full border-2 border-[#1A1B1C] bg-white flex items-center justify-center hover:scale-105 duration-500 ease-in-out cursor-pointer disabled:opacity-50"
+                  onClick={() => setShowCameraPrompt(true)}
+                 className="relative z-10 w-24 h-24 md:w-32 md:h-32 rounded-full border-2 border-[#1A1B1C] bg-white flex items-center justify-center hover:scale-105 duration-500 ease-in-out cursor-pointer disabled:opacity-50"
                 >
                   <IoApertureOutline className="w-16 h-16 md:w-22 md:h-22 text-[#1A1B1C]" />
                 </button>
@@ -133,6 +136,39 @@ const handleSelfieCapture = (capturedDataUrl) => {
                     TO SCAN YOUR FACE
                   </p>
                 </div>
+
+                {/* Camera Permission Prompt (placed below button for clean mobile stacking) */}
+                {showCameraPrompt && (
+                  <div className="z-50 mt-6 md:mt-0 md:absolute md:top-[54%] md:left-[63%] w-72 sm:w-80 bg-[#1A1B1C] text-[#FCFCFC] shadow-lg">
+                    {/* Prompt Header */}
+                    <div className="px-5 pt-4 pb-10">
+                      <p className="text-xs font-semibold tracking-wider uppercase">
+                        ALLOW A.I. TO ACCESS YOUR CAMERA
+                      </p>
+                    </div>
+
+                    {/* Bottom Action Bar: DENY / ALLOW */}
+                    <div className="border-t border-white/20 flex justify-end items-center px-5 py-2.5 gap-6 text-xs font-semibold tracking-wider uppercase">
+                      <button
+                        type="button"
+                        onClick={() => setShowCameraPrompt(false)}
+                        className="text-gray-400 hover:text-white transition-colors cursor-pointer"
+                      >
+                        DENY
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowCameraPrompt(false);
+                          setIsCameraOpen(true);
+                        }}
+                        className="text-white hover:text-gray-300 transition-colors cursor-pointer"
+                      >
+                        ALLOW
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -277,13 +313,13 @@ const handleSelfieCapture = (capturedDataUrl) => {
           </div>
         </div>
 
-    {/* Live Selfie Modal */}
-      <SelfieModal
-         isOpen={isCameraOpen}
-         onClose={() => setIsCameraOpen(false)}
-         onCapture={handleSelfieCapture}
-      />
-    </div>
+       {/* Live Selfie Modal */}
+        <SelfieModal
+          isOpen={isCameraOpen}
+          onClose={() => setIsCameraOpen(false)}
+          onCapture={handleSelfieCapture}
+        />
+      </div>
 {isSubmitting && (
   <div className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-white/95 backdrop-blur-xs">
     <div className="relative w-64 h-64 md:w-80 md:h-80 flex items-center justify-center">
